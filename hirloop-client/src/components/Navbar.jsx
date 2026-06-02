@@ -24,7 +24,7 @@ export default function Navbar() {
   };
 
   return (
-    <div className="w-full fixed top-4 inset-x-0 z-50 px-4 md:px-8">
+    <div className="w-full sticky top-4 inset-x-0 z-50 px-4  md:px-8">
       <nav className="container mx-auto bg-gray-850 backdrop-blur-xl border border-white/15 rounded-2xl px-6 py-3 shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] transition-all duration-300">
         <div className="flex items-center justify-between">
           <Link
@@ -59,10 +59,10 @@ export default function Navbar() {
               {user ? (
                 <>
                   <div className="flex items-center gap-3">
-                    <Avatar>
+                    {/* <Avatar>
                       <Avatar.Image alt={user.name} src={user?.image} />
                       <Avatar.Fallback>{user.name}</Avatar.Fallback>
-                    </Avatar>
+                    </Avatar> */}
                     <span className="text-zinc-200 text-sm font-medium hidden lg:inline-block max-w-30 truncate">
                       {user.name}
                     </span>

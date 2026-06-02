@@ -1,11 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
-  experimental: {
-    serverComponentsExternalPackages: ["@better-auth/kysely-adapter", "kysely"],
-  },
-  /* config options here */
+
+  serverExternalPackages: ["@better-auth/kysely-adapter", "kysely"],
+
   reactCompiler: true,
+
   images: {
     remotePatterns: [
       {

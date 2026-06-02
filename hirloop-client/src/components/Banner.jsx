@@ -96,15 +96,15 @@ const springTransition = { type: "spring", stiffness: 70, damping: 18 };
 
 export default function Banner() {
   return (
-    <section className="relative w-full min-h-screen bg-[#030303] text-white flex flex-col items-center justify-start pt-24 sm:pt-32 pb-16 px-4 overflow-hidden">
+    <section className=" w-full min-h-screen bg-[#030303] text-white flex flex-col items-center justify-start pt-24 sm:pt-32 pb-16 px-4 overflow-hidden">
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 0.4, scale: 1 }}
         transition={{ duration: 1.5, ease: "easeOut" }}
-        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,#1e1b4b_0%,transparent_60%)] pointer-events-none"
+        className=" inset-0 bg-[radial-gradient(circle_at_50%_30%,#1e1b4b_0%,transparent_60%)] pointer-events-none"
       />
 
-      <div className="container w-full mx-auto text-center flex flex-col items-center relative z-10">
+      <div className="container w-full pt-16 mx-auto text-center flex flex-col items-center  z-10">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
