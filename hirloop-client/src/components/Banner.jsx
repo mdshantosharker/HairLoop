@@ -1,6 +1,8 @@
 "use client";
 import React from "react";
 
+import { motion } from "motion/react";
+
 const trendingPositions = [
   { id: 1, label: "Product Designer" },
   { id: 2, label: "AI Engineering" },
@@ -90,30 +92,61 @@ const stats = [
   },
 ];
 
+const springTransition = { type: "spring", stiffness: 70, damping: 18 };
+
 export default function Banner() {
   return (
     <section className="relative w-full min-h-screen bg-[#030303] text-white flex flex-col items-center justify-start pt-24 sm:pt-32 pb-16 px-4 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,#1e1b4b_0%,transparent_60%)] opacity-40 pointer-events-none" />
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 0.4, scale: 1 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,#1e1b4b_0%,transparent_60%)] pointer-events-none"
+      />
 
       <div className="container w-full mx-auto text-center flex flex-col items-center relative z-10">
-        <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/80 border border-zinc-800/60 text-[10px] sm:text-xs tracking-wider text-zinc-400 font-mono mb-6 sm:mb-8 backdrop-blur-sm shadow-lg max-w-full text-center justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/80 border border-zinc-800/60 text-[10px] sm:text-xs tracking-wider text-zinc-400 font-mono mb-6 sm:mb-8 backdrop-blur-sm shadow-lg max-w-full text-center justify-center select-none"
+        >
           <span className="text-sm shrink-0">💼</span>
           <span>
             <span className="text-white font-bold">50,000+</span> NEW JOBS THIS
             MONTH
           </span>
-        </div>
+        </motion.div>
 
-        <h1 className="lg:text-7xl text-5xl md:text-6xl font-bold tracking-tight leading-[1.2] sm:leading-tight drop-shadow-md px-2">
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ ...springTransition, delay: 0.15 }}
+          className="lg:text-7xl text-5xl md:text-6xl font-bold tracking-tight leading-[1.2] sm:leading-tight drop-shadow-md px-2"
+        >
           Find Your Dream Job Today
-        </h1>
+        </motion.h1>
 
-        <p className="text-zinc-400 text-xs sm:text-base max-w-xl mt-4 px-4 sm:px-0 leading-relaxed">
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.35, ease: "easeInOut" }}
+          className="text-zinc-400 text-xs sm:text-base max-w-xl mt-4 px-4 sm:px-0 leading-relaxed"
+        >
           HireLoop connects top talent with world-class companies. Browse
           thousands of curated opportunities and land your next role — faster.
-        </p>
+        </motion.p>
 
-        <div className="w-full max-w-3xl mt-8 sm:mt-10 bg-[#121214]/90 border border-zinc-800 rounded-2xl p-2 flex flex-col sm:flex-row items-center gap-2 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-md">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ ...springTransition, delay: 0.45 }}
+          whileHover={{
+            scale: 1.01,
+            boxShadow: "0px 20px 40px rgba(79, 70, 229, 0.15)",
+          }}
+          className="w-full max-w-3xl mt-8 sm:mt-10 bg-[#121214]/90 border border-zinc-800 rounded-2xl p-2 flex flex-col sm:flex-row items-center gap-2 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-md"
+        >
           <div className="w-full flex items-center gap-3 px-3 py-2">
             <svg
               className="w-5 h-5 text-zinc-500 shrink-0"
@@ -164,7 +197,11 @@ export default function Banner() {
             />
           </div>
 
-          <button className="w-full sm:w-auto bg-[#4f46e5] hover:bg-[#5a52ff] text-white p-3 rounded-xl transition-all duration-200 flex items-center justify-center shrink-0 shadow-lg shadow-indigo-600/30 active:scale-95">
+          <motion.button
+            whileHover={{ scale: 1.03, backgroundColor: "#5a52ff" }}
+            whileTap={{ scale: 0.96 }}
+            className="w-full sm:w-auto bg-[#4f46e5] text-white p-3 rounded-xl transition-all flex items-center justify-center shrink-0 shadow-lg shadow-indigo-600/30 font-medium"
+          >
             <svg
               className="w-5 h-5"
               fill="none"
@@ -178,36 +215,51 @@ export default function Banner() {
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
               />
             </svg>
-          </button>
-        </div>
+          </motion.button>
+        </motion.div>
 
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-5 text-[11px] sm:text-xs px-2">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="flex flex-wrap items-center justify-center gap-2 mt-5 text-[11px] sm:text-xs px-2"
+        >
           <span className="text-zinc-500">Trending Position:</span>
-          {trendingPositions.map((position) => (
-            <span
+          {trendingPositions.map((position, idx) => (
+            <motion.span
               key={position.id}
-              className="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-zinc-700 cursor-pointer transition-colors white-space-nowrap"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.6 + idx * 0.1, ...springTransition }}
+              whileHover={{ scale: 1.05, borderColor: "#52525b" }}
+              whileTap={{ scale: 0.95 }}
+              className="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 cursor-pointer transition-colors whitespace-nowrap"
             >
               {position.label}
-            </span>
+            </motion.span>
           ))}
-        </div>
-
-        <div className="relative w-full flex flex-col items-center select-none mt-4 sm:mt-0">
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.75, ease: "easeOut" }}
+          className="relative w-full flex flex-col items-center select-none mt-4 sm:mt-0"
+        >
           <div className="absolute top-1/4 w-[85%] h-64 bg-indigo-600/35 rounded-full blur-[90px] pointer-events-none" />
           <div className="absolute top-1/3 w-[65%] h-40 bg-blue-500/25 rounded-full blur-[70px] pointer-events-none" />
 
           <div className="relative w-full min-h-45 sm:h-auto sm:aspect-2/1 overflow-hidden flex flex-col justify-end pt-20 pb-8 sm:pb-12">
             <div className="absolute inset-0 w-full h-full">
-              <div
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-90"
-                style={{
-                  backgroundImage: "url('/globe.png')",
-                }}
+              <motion.div
+                initial={{ scale: 1.15, opacity: 0 }}
+                animate={{ scale: 1, opacity: 0.9 }}
+                transition={{ duration: 1.8, delay: 0.7, ease: "linear" }}
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: "url('/globe.png')" }}
               />
             </div>
 
-            <h3 className="relative z-10 lg:text-7xl  text-xl font-medium tracking-tight text-zinc-200 px-4  mx-auto leading-snug drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] text-center max-w-7xl lg:pb-20">
+            <h3 className="relative z-10 lg:text-7xl text-xl font-medium tracking-tight text-zinc-200 px-4 mx-auto leading-snug drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] text-center max-w-7xl lg:pb-20">
               Assisting over{" "}
               <span className="text-white font-bold underline decoration-indigo-500 decoration-2 underline-offset-4">
                 15,000 job seekers
@@ -215,13 +267,21 @@ export default function Banner() {
               find their dream positions.
             </h3>
           </div>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 w-full mt-6 sm:mt-10 px-2 sm:px-0">
-          {stats.map((stat) => (
-            <div
+          {stats.map((stat, idx) => (
+            <motion.div
               key={stat.id}
-              className="bg-gray-900 border border-zinc-800 rounded-2xl p-4 sm:p-6 flex flex-col items-start gap-3 text-left hover:border-zinc-800/80 transition-all duration-300 shadow-xl"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9 + idx * 0.12, ...springTransition }}
+              whileHover={{
+                y: -6,
+                borderColor: "rgba(99, 102, 241, 0.4)",
+                boxShadow: "0px 15px 30px rgba(0,0,0,0.4)",
+              }}
+              className="bg-gray-900 border border-zinc-800 rounded-2xl p-4 sm:p-6 flex flex-col items-start gap-3 text-left transition-colors duration-300 shadow-xl"
             >
               <div className="p-2 rounded-xl bg-zinc-900/50 border border-zinc-800/40 shrink-0">
                 {stat.icon}
@@ -234,7 +294,7 @@ export default function Banner() {
                   {stat.label}
                 </span>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
