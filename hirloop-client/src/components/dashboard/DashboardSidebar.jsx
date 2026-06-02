@@ -20,7 +20,7 @@ export function DashboardSidebar() {
   ];
 
   const navLinks = (
-    <nav className="flex flex-col gap-1">
+    <nav className="flex  flex-col gap-1">
       {navItems.map((item) => (
         <button
           key={item.label}
