@@ -25,9 +25,9 @@ async function run() {
 
     const database = client.db("hireLoop_db");
     const jobCollection = database.collection("jobs");
-
     const companyCollection = database.collection("companies");
 
+    // jobCollections
     app.get("/api/jobs", async (req, res) => {
       const query = {};
       if (req.query.companyId) {
@@ -45,6 +45,23 @@ async function run() {
     app.post("/api/jobs", async (req, res) => {
       const job = req.body;
       const result = await jobCollection.insertOne(job);
+      res.send(result);
+    });
+
+    // companyCollections
+
+    app.get("/api/my/companies", async (req, res) => {
+      const query = {};
+      if (req.query.recruiterId) {
+        query.recruiterId = req.query.recruiterId;
+      }
+      const result = await jobCollection.findOne(query)
+      res.send(result)
+    });
+
+    app.post("/api/companies", async (req, res) => {
+      const company = req.body;
+      const result = await companyCollection.insertOne(company);
       res.send(result);
     });
 
