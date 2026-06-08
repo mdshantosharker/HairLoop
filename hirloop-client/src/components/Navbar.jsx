@@ -12,10 +12,10 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
   const { data } = authClient.useSession();
   console.log(data);
   const user = data?.user;
-  const [isOpen, setIsOpen] = useState(false);
 
   const handleSignOut = async () => {
     await authClient.signOut({
